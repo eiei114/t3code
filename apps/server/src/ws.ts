@@ -6,6 +6,7 @@ import {
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import { loadDsUsageSnapshot } from "@t3tools/shared/dsUsageQuota";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as HttpObservability from "@t3tools/shared/httpObservability";
 import {
@@ -4008,6 +4009,7 @@ export const layerWsRpc = (
                 }),
             ),
           ),
+        [WS_METHODS.dsUsageRead]: (input) => Effect.promise(() => loadDsUsageSnapshot(input)),
         [WS_METHODS.projectsWriteFile]: (input) =>
           workspaceFileSystem.writeFile(input).pipe(
             Effect.mapError(

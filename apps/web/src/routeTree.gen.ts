@@ -20,10 +20,14 @@ import { Route as ChatIndexRouteImport } from './routes/_chat.index'
 import { Route as ProjectsProjectKeyRouteImport } from './routes/projects.$projectKey'
 import { Route as ChatWorkflowsRouteImport } from './routes/_chat.workflows'
 import { Route as ChatUsageRouteImport } from './routes/_chat.usage'
+import { Route as ChatTaktUiRouteImport } from './routes/_chat.takt-ui'
+import { Route as ChatTaktRouteImport } from './routes/_chat.takt'
 import { Route as ChatSettingsRouteImport } from './routes/_chat.settings'
 import { Route as ChatPullRequestsRouteImport } from './routes/_chat.pull-requests'
+import { Route as ChatPiRouteImport } from './routes/_chat.pi'
 import { Route as ChatNewRouteImport } from './routes/_chat.new'
 import { Route as ChatIssuesRouteImport } from './routes/_chat.issues'
+import { Route as ChatDsUsageRouteImport } from './routes/_chat.ds-usage'
 import { Route as ThreadsEnvironmentIdThreadIdRouteImport } from './routes/threads.$environmentId.$threadId'
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
 import { Route as ChatSettingsVoiceRouteImport } from './routes/_chat.settings.voice'
@@ -111,6 +115,16 @@ const ChatUsageRoute = ChatUsageRouteImport.update({
   path: '/usage',
   getParentRoute: () => ChatRoute,
 } as any)
+const ChatTaktUiRoute = ChatTaktUiRouteImport.update({
+  id: '/takt-ui',
+  path: '/takt-ui',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatTaktRoute = ChatTaktRouteImport.update({
+  id: '/takt',
+  path: '/takt',
+  getParentRoute: () => ChatRoute,
+} as any)
 const ChatSettingsRoute = ChatSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -121,6 +135,11 @@ const ChatPullRequestsRoute = ChatPullRequestsRouteImport.update({
   path: '/pull-requests',
   getParentRoute: () => ChatRoute,
 } as any)
+const ChatPiRoute = ChatPiRouteImport.update({
+  id: '/pi',
+  path: '/pi',
+  getParentRoute: () => ChatRoute,
+} as any)
 const ChatNewRoute = ChatNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -129,6 +148,11 @@ const ChatNewRoute = ChatNewRouteImport.update({
 const ChatIssuesRoute = ChatIssuesRouteImport.update({
   id: '/issues',
   path: '/issues',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatDsUsageRoute = ChatDsUsageRouteImport.update({
+  id: '/ds-usage',
+  path: '/ds-usage',
   getParentRoute: () => ChatRoute,
 } as any)
 const ThreadsEnvironmentIdThreadIdRoute =
@@ -309,10 +333,14 @@ export interface FileRoutesByFullPath {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/ds-usage': typeof ChatDsUsageRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
+  '/pi': typeof ChatPiRoute
   '/pull-requests': typeof ChatPullRequestsRoute
   '/settings': typeof ChatSettingsRouteWithChildren
+  '/takt': typeof ChatTaktRoute
+  '/takt-ui': typeof ChatTaktUiRoute
   '/usage': typeof ChatUsageRoute
   '/workflows': typeof ChatWorkflowsRoute
   '/projects/$projectKey': typeof ProjectsProjectKeyRoute
@@ -356,10 +384,14 @@ export interface FileRoutesByTo {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/ds-usage': typeof ChatDsUsageRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
+  '/pi': typeof ChatPiRoute
   '/pull-requests': typeof ChatPullRequestsRoute
   '/settings': typeof ChatSettingsRouteWithChildren
+  '/takt': typeof ChatTaktRoute
+  '/takt-ui': typeof ChatTaktUiRoute
   '/usage': typeof ChatUsageRoute
   '/workflows': typeof ChatWorkflowsRoute
   '/projects/$projectKey': typeof ProjectsProjectKeyRoute
@@ -406,10 +438,14 @@ export interface FileRoutesById {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/_chat/ds-usage': typeof ChatDsUsageRoute
   '/_chat/issues': typeof ChatIssuesRoute
   '/_chat/new': typeof ChatNewRoute
+  '/_chat/pi': typeof ChatPiRoute
   '/_chat/pull-requests': typeof ChatPullRequestsRoute
   '/_chat/settings': typeof ChatSettingsRouteWithChildren
+  '/_chat/takt': typeof ChatTaktRoute
+  '/_chat/takt-ui': typeof ChatTaktUiRoute
   '/_chat/usage': typeof ChatUsageRoute
   '/_chat/workflows': typeof ChatWorkflowsRoute
   '/projects/$projectKey': typeof ProjectsProjectKeyRoute
@@ -457,10 +493,14 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/ds-usage'
     | '/issues'
     | '/new'
+    | '/pi'
     | '/pull-requests'
     | '/settings'
+    | '/takt'
+    | '/takt-ui'
     | '/usage'
     | '/workflows'
     | '/projects/$projectKey'
@@ -504,10 +544,14 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/ds-usage'
     | '/issues'
     | '/new'
+    | '/pi'
     | '/pull-requests'
     | '/settings'
+    | '/takt'
+    | '/takt-ui'
     | '/usage'
     | '/workflows'
     | '/projects/$projectKey'
@@ -553,10 +597,14 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/_chat/ds-usage'
     | '/_chat/issues'
     | '/_chat/new'
+    | '/_chat/pi'
     | '/_chat/pull-requests'
     | '/_chat/settings'
+    | '/_chat/takt'
+    | '/_chat/takt-ui'
     | '/_chat/usage'
     | '/_chat/workflows'
     | '/projects/$projectKey'
@@ -686,6 +734,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatUsageRouteImport
       parentRoute: typeof ChatRoute
     }
+    '/_chat/takt-ui': {
+      id: '/_chat/takt-ui'
+      path: '/takt-ui'
+      fullPath: '/takt-ui'
+      preLoaderRoute: typeof ChatTaktUiRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/takt': {
+      id: '/_chat/takt'
+      path: '/takt'
+      fullPath: '/takt'
+      preLoaderRoute: typeof ChatTaktRouteImport
+      parentRoute: typeof ChatRoute
+    }
     '/_chat/settings': {
       id: '/_chat/settings'
       path: '/settings'
@@ -700,6 +762,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatPullRequestsRouteImport
       parentRoute: typeof ChatRoute
     }
+    '/_chat/pi': {
+      id: '/_chat/pi'
+      path: '/pi'
+      fullPath: '/pi'
+      preLoaderRoute: typeof ChatPiRouteImport
+      parentRoute: typeof ChatRoute
+    }
     '/_chat/new': {
       id: '/_chat/new'
       path: '/new'
@@ -712,6 +781,13 @@ declare module '@tanstack/react-router' {
       path: '/issues'
       fullPath: '/issues'
       preLoaderRoute: typeof ChatIssuesRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/ds-usage': {
+      id: '/_chat/ds-usage'
+      path: '/ds-usage'
+      fullPath: '/ds-usage'
+      preLoaderRoute: typeof ChatDsUsageRouteImport
       parentRoute: typeof ChatRoute
     }
     '/threads/$environmentId/$threadId': {
@@ -1008,10 +1084,14 @@ const ChatSettingsRouteWithChildren = ChatSettingsRoute._addFileChildren(
 )
 
 interface ChatRouteChildren {
+  ChatDsUsageRoute: typeof ChatDsUsageRoute
   ChatIssuesRoute: typeof ChatIssuesRoute
   ChatNewRoute: typeof ChatNewRoute
+  ChatPiRoute: typeof ChatPiRoute
   ChatPullRequestsRoute: typeof ChatPullRequestsRoute
   ChatSettingsRoute: typeof ChatSettingsRouteWithChildren
+  ChatTaktRoute: typeof ChatTaktRoute
+  ChatTaktUiRoute: typeof ChatTaktUiRoute
   ChatUsageRoute: typeof ChatUsageRoute
   ChatWorkflowsRoute: typeof ChatWorkflowsRoute
   ChatIndexRoute: typeof ChatIndexRoute
@@ -1021,10 +1101,14 @@ interface ChatRouteChildren {
 }
 
 const ChatRouteChildren: ChatRouteChildren = {
+  ChatDsUsageRoute: ChatDsUsageRoute,
   ChatIssuesRoute: ChatIssuesRoute,
   ChatNewRoute: ChatNewRoute,
+  ChatPiRoute: ChatPiRoute,
   ChatPullRequestsRoute: ChatPullRequestsRoute,
   ChatSettingsRoute: ChatSettingsRouteWithChildren,
+  ChatTaktRoute: ChatTaktRoute,
+  ChatTaktUiRoute: ChatTaktUiRoute,
   ChatUsageRoute: ChatUsageRoute,
   ChatWorkflowsRoute: ChatWorkflowsRoute,
   ChatIndexRoute: ChatIndexRoute,

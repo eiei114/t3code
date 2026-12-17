@@ -472,6 +472,10 @@
       "types": "./src/devProxy.ts",
       "import": "./src/devProxy.ts"
     },
+    "./dsUsageQuota": {
+      "types": "./src/dsUsageQuota.ts",
+      "import": "./src/dsUsageQuota.ts"
+    },
     "./usageMerge": {
       "types": "./src/usageMerge.ts",
       "import": "./src/usageMerge.ts"

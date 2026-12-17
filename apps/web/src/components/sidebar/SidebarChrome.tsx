@@ -1,4 +1,13 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BatteryChargingIcon,
+  ChartNoAxesColumnIcon,
+  LayoutDashboardIcon,
+  ListChecksIcon,
+  PuzzleIcon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -265,6 +274,26 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     void navigate({ to: "/usage" });
   };
 
+  const handleTaktClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/takt" });
+  };
+
+  const handleDsUsageClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/ds-usage" });
+  };
+
+  const handleTaktWebUiClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/takt-ui" });
+  };
+
+  const handlePiClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/pi" });
+  };
+
   const handleBackClick = () => {
     closeMobileSidebar();
     void navigateToMainApp();
@@ -309,6 +338,22 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleUsageClick}
             />
           ) : null}
+          <SidebarUtilityItem
+            icon={<BatteryChargingIcon />}
+            label={gt`DS 残量`}
+            onClick={handleDsUsageClick}
+          />
+          <SidebarUtilityItem
+            icon={<ListChecksIcon />}
+            label={gt`TAKT`}
+            onClick={handleTaktClick}
+          />
+          <SidebarUtilityItem
+            icon={<LayoutDashboardIcon />}
+            label={gt`TAKT Web UI`}
+            onClick={handleTaktWebUiClick}
+          />
+          <SidebarUtilityItem icon={<PuzzleIcon />} label={gt`Pi`} onClick={handlePiClick} />
         </>
       )}
       <SidebarThreadUndoNotice />
