@@ -12,6 +12,7 @@ import {
 } from "./devinAcp.ts";
 import { extractDroidElicitationForm } from "./droidAcp.ts";
 import { DSH_STEER_PROMPT_META, dshSteersWithPrompt } from "./dshAcp.ts";
+import { agentSendsUnpromptedReplies, T3CODE_UNPROMPTED_REPLIES_META } from "./t3codeAcp.ts";
 import { makeKimiPromptOutcomeWatch } from "./kimiAcp.ts";
 import { extractOmpElicitationForm } from "./ompAcp.ts";
 import { extractOpenCodeElicitationForm } from "./opencodeAcp.ts";
@@ -323,9 +324,18 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
     // Hermes is not in the public registry and may run through a wrapper, so only its
     // initialize reply identifies it. agy does the same and is known by its command.
     enablePostSettleContinuation: (initializeResult) =>
-      isAntigravityCli || isHermes(initializeResult),
+      isAntigravityCli ||
+      isHermes(initializeResult) ||
+      agentSendsUnpromptedReplies(initializeResult),
     deferFinalizeForBackgroundWork: (initializeResult) =>
-      isAntigravityCli || isHermes(initializeResult),
+      isAntigravityCli ||
+      isHermes(initializeResult) ||
+      agentSendsUnpromptedReplies(initializeResult),
+    // Local agents that take the offer (the TAKT manager bridge) send replies with no prompt
+    // open and are woken like Hermes. Copilot replaces the offer with its own client meta.
+    ...(options.settings.source === "local"
+      ? { clientCapabilitiesMeta: T3CODE_UNPROMPTED_REPLIES_META }
+      : {}),
     ...(isDevin
       ? {
           clientCapabilitiesMeta: {
