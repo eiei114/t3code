@@ -9,6 +9,7 @@ import { Badge } from "../ui/badge";
 import { Kbd } from "../ui/kbd";
 import { cn } from "~/lib/utils";
 import { modelPickerModelKey } from "./modelPickerKeys";
+import { type ModelBackend, stripBackendSuffix } from "./modelBackend";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -17,6 +18,10 @@ export const ModelListRow = memo(function ModelListRow(props: {
   slug: string;
   name: string;
   subProvider?: string | undefined;
+  /** The service behind the harness, such as OpenKodo behind Pi. */
+  backend?: ModelBackend | null;
+  /** Names the harness under the model, for lists that mix providers. */
+  showProviderName?: boolean;
   instanceId: ProviderInstanceId;
   driverKind: ProviderDriverKind;
   providerDisplayName: string;
@@ -36,11 +41,15 @@ export const ModelListRow = memo(function ModelListRow(props: {
   onToggleFavorite: (instanceId: ProviderInstanceId, slug: string) => void;
 }) {
   const gt = useGT();
+  const backend = props.backend ?? null;
   const model = {
     slug: props.slug,
-    name: props.name,
-    subProvider: props.subProvider,
+    name: stripBackendSuffix(props.name, backend),
+    // The backend line names the sub-provider, so keep a name like "DeepSeek V4.1 Flash" whole.
+    subProvider: backend ? undefined : props.subProvider,
   };
+  const showProviderName = props.showProviderName === true;
+  const hasRouteLine = showProviderName || backend !== null;
 
   const row = (
     <ComboboxItem
@@ -68,37 +77,58 @@ export const ModelListRow = memo(function ModelListRow(props: {
         indicatorBackground="var(--popover)"
         badgeClassName="right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs"
       />
-      <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
-        <div
-          className="min-w-0 truncate text-sm font-normal leading-snug"
-          // Names the row in full on hover only when it is cut off.
-          onPointerEnter={(event) => {
-            const name = event.currentTarget;
-            name.title = name.scrollWidth > name.clientWidth ? getDisplayModelName(model) : "";
-          }}
-        >
-          {getDisplayModelName(model)}
-          {/* The logo is decorative, so name the provider for screen readers. */}
-          <span className="sr-only">, {props.providerDisplayName}</span>
-        </div>
-        {props.isSelected ? <CheckIcon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
-        {props.subProvider ? (
-          <span className="min-w-0 shrink truncate text-xs text-muted-foreground/70">
-            {props.subProvider}
-          </span>
-        ) : null}
-        {props.showNewBadge ? (
-          <span
-            className="shrink-0 rounded border border-update/35 bg-update/15 px-0.5 py-px text-3xs font-bold uppercase leading-none tracking-wide text-update-foreground"
-            aria-label={gt`New model`}
+      <div className="flex min-w-0 flex-1 flex-col text-left">
+        <div className="flex min-w-0 items-center gap-2">
+          <div
+            className="min-w-0 truncate text-sm font-normal leading-snug"
+            // Names the row in full on hover only when it is cut off.
+            onPointerEnter={(event) => {
+              const name = event.currentTarget;
+              name.title = name.scrollWidth > name.clientWidth ? getDisplayModelName(model) : "";
+            }}
           >
-            {gt({ context: "badge on a newly added model" })`New`}
-          </span>
-        ) : null}
-        {props.unavailable ? (
-          <Badge variant="outline" size="sm">
-            <T context="badge on a model that cannot be selected">Unavailable</T>
-          </Badge>
+            {getDisplayModelName(model)}
+            {/* The logo is decorative, so name the provider for screen readers. */}
+            {showProviderName ? null : (
+              <span className="sr-only">, {props.providerDisplayName}</span>
+            )}
+          </div>
+          {props.isSelected ? <CheckIcon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+          {props.showNewBadge ? (
+            <span
+              className="shrink-0 rounded border border-update/35 bg-update/15 px-0.5 py-px text-3xs font-bold uppercase leading-none tracking-wide text-update-foreground"
+              aria-label={gt`New model`}
+            >
+              {gt({ context: "badge on a newly added model" })`New`}
+            </span>
+          ) : null}
+          {props.unavailable ? (
+            <Badge variant="outline" size="sm">
+              <T context="badge on a model that cannot be selected">Unavailable</T>
+            </Badge>
+          ) : null}
+        </div>
+        {hasRouteLine ? (
+          <div className="flex min-w-0 items-center gap-1 text-xs leading-tight text-muted-foreground">
+            {showProviderName ? (
+              <span className="min-w-0 shrink truncate">{props.providerDisplayName}</span>
+            ) : null}
+            {showProviderName && backend ? (
+              <span className="shrink-0 text-muted-foreground/60" aria-hidden="true">
+                ›
+              </span>
+            ) : null}
+            {backend ? (
+              <span className="flex min-w-0 shrink-0 items-center gap-1">
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: backend.color }}
+                  aria-hidden="true"
+                />
+                <span className="truncate font-medium text-foreground/85">{backend.label}</span>
+              </span>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
